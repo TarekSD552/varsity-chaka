@@ -1,0 +1,300 @@
+import { t } from "../utils/i18n.js";
+
+/**
+ * Contact Page View (Fully Bilingual, Modern & Comprehensive)
+ * Frontend contact form with validation, campus support details, and assistance workflows
+ */
+export function renderContactPage() {
+  return `
+    <!-- 1. IMPROVED HERO SECTION -->
+    <section class="contact-hero-section">
+      <div class="container text-center" style="max-width: 820px;">
+        <h1 class="contact-hero-title">${t("contact_title")}</h1>
+      </div>
+    </section>
+
+    <!-- 2. MAIN CONTACT SECTION: HUBS & SEND MESSAGE FORM -->
+    <section class="contact-main-section">
+      <div class="container">
+        <div class="contact-main-grid">
+          
+          <!-- Left Column: Support Hubs & Information -->
+          <div class="contact-hubs-col">
+            <span class="contact-hero-badge" style="margin-bottom: 0.75rem;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M12 16v-4M12 8h.01"></path>
+              </svg>
+              ${t("contact_assist_badge")}
+            </span>
+            <h2 style="font-size: clamp(1.85rem, 3.5vw, 2.35rem); font-weight: 800; color: var(--text-main); line-height: 1.25; margin-bottom: 0.75rem;">
+              ${t("contact_left_heading")}
+            </h2>
+            <p style="color: var(--text-muted); font-size: 1rem; line-height: 1.6;">
+              ${t("contact_left_desc")}
+            </p>
+
+            <div class="contact-hubs-list">
+              <!-- Hub 1: DIU Smart City Hub -->
+              <div class="contact-hub-card">
+                <div class="contact-hub-iconbox"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg></div>
+                <div>
+                  <h3 class="contact-hub-title">${t("contact_hub1_title")}</h3>
+                  <p class="contact-hub-addr">${t("contact_hub1_addr")}</p>
+                  <span class="contact-hub-badge">${t("contact_hub1_role")}</span>
+                </div>
+              </div>
+
+              <!-- Hub 3: Electronic Support Desk -->
+              <div class="contact-hub-card">
+                <div class="contact-hub-iconbox" style="background: rgba(85, 180, 240, 0.12); color: #55B4F0;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg></div>
+                <div>
+                  <h3 class="contact-hub-title">${t("contact_hub3_title")}</h3>
+                  <p class="contact-hub-addr"><code>${t("contact_hub3_addr")}</code></p>
+                  <span class="contact-hub-badge" style="color: #38b6ff;">${t("contact_hub3_role")}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Campus Support Banner -->
+            <div class="contact-info-banner">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+              <div style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.5;">
+                <strong style="color: var(--text-main); display: block;">Institutional Coordination:</strong>
+                All campus inquiries are routed directly to authorized university transit coordinators.
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Send a Message Form Card -->
+          <div class="contact-form-card" id="contact-form-wrapper">
+            <div class="contact-form-header-wrap">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+              <h3 class="contact-form-title">${t("contact_form_title")}</h3>
+            </div>
+            <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 1.75rem; line-height: 1.6;">
+              ${t("contact_form_desc")}
+            </p>
+
+            <form id="contact-form" novalidate style="display: flex; flex-direction: column; gap: 1.25rem;">
+              <div class="form-group">
+                <label class="form-label" for="contact-name" style="font-weight: 600;">
+                  ${t("contact_name_label")} <span style="color: var(--danger);">*</span>
+                </label>
+                <input type="text" id="contact-name" class="form-control" placeholder="${t("contact_name_ph")}" required />
+                <div class="form-feedback error" id="name-error" style="display: none;"></div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="contact-email" style="font-weight: 600;">
+                  ${t("contact_email_label")} <span style="color: var(--danger);">*</span>
+                </label>
+                <input type="email" id="contact-email" class="form-control" placeholder="${t("contact_email_ph")}" required />
+                <div class="form-feedback error" id="email-error" style="display: none;"></div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="contact-role" style="font-weight: 600;">${t("contact_role_label")}</label>
+                <select id="contact-role" class="form-control" style="cursor: pointer;">
+                  <option value="student">${t("contact_role_student")}</option>
+                  <option value="faculty">${t("contact_role_faculty")}</option>
+                  <option value="staff">${t("contact_role_staff")}</option>
+                  <option value="other_uni">${t("contact_role_other_uni")}</option>
+                  <option value="other">${t("contact_role_other")}</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="contact-subject" style="font-weight: 600;">
+                  ${t("contact_subject_label")} <span style="color: var(--danger);">*</span>
+                </label>
+                <input type="text" id="contact-subject" class="form-control" placeholder="${t("contact_subject_ph")}" required />
+                <div class="form-feedback error" id="subject-error" style="display: none;"></div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="contact-message" style="font-weight: 600;">
+                  ${t("contact_message_label")} <span style="color: var(--danger);">*</span>
+                </label>
+                <textarea id="contact-message" class="form-control" rows="4" placeholder="${t("contact_message_ph")}" required></textarea>
+                <div class="form-feedback error" id="message-error" style="display: none;"></div>
+              </div>
+
+              <button type="submit" class="btn btn-primary contact-submit-btn">
+                <span>${t("contact_btn_submit")}</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </button>
+
+              <div id="contact-success" class="form-feedback success" style="display: none; font-size: 0.95rem; text-align: center; padding: 1rem; background-color: rgba(56, 182, 255, 0.12); color: #065f46; border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 0.75rem;"></div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. QUICK HELP SECTION ("Looking for a Quick Answer?") (repeat(3, 1fr)) -->
+    <section class="contact-quick-section">
+      <div class="container">
+        <div class="text-center" style="max-width: 680px; margin: 0 auto 3rem auto;">
+          <span class="contact-hero-badge">${t("contact_quick_badge")}</span>
+          <h2 style="font-size: clamp(1.85rem, 3.5vw, 2.35rem); font-weight: 800; color: var(--text-main); margin-bottom: 0.75rem;">
+            ${t("contact_quick_title")}
+          </h2>
+        </div>
+
+        <div class="contact-quick-grid">
+          <!-- Option 1: FAQ -->
+          <a href="#/faq" class="contact-quick-link-card">
+            <div class="contact-quick-top">
+              <div class="contact-quick-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></div>
+              <div class="contact-quick-arrow">→</div>
+            </div>
+            <h3 class="contact-quick-card-title">${t("contact_quick_c1_title")}</h3>
+            <p class="contact-quick-card-desc">${t("contact_quick_c1_desc")}</p>
+          </a>
+
+          <!-- Option 2: Safety Guidelines -->
+          <a href="#/safety" class="contact-quick-link-card">
+            <div class="contact-quick-top">
+              <div class="contact-quick-icon" style="background: rgba(85, 180, 240, 0.12); color: #55B4F0;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+              <div class="contact-quick-arrow">→</div>
+            </div>
+            <h3 class="contact-quick-card-title">${t("contact_quick_c2_title")}</h3>
+            <p class="contact-quick-card-desc">${t("contact_quick_c2_desc")}</p>
+          </a>
+
+          <!-- Option 3: How It Works -->
+          <a href="#/how-it-works" class="contact-quick-link-card">
+            <div class="contact-quick-top">
+              <div class="contact-quick-icon" style="background: rgba(245, 158, 11, 0.1); color: #d97706;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></div>
+              <div class="contact-quick-arrow">→</div>
+            </div>
+            <h3 class="contact-quick-card-title">${t("contact_quick_c3_title")}</h3>
+            <p class="contact-quick-card-desc">${t("contact_quick_c3_desc")}</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. PREMIUM FINAL CTA SECTION -->
+    <section class="contact-cta-section">
+      <div class="container">
+        <div class="contact-cta-card">
+          <h2 class="contact-cta-title">${t("contact_cta_title")}</h2>
+          <p class="contact-cta-desc">
+            ${t("contact_cta_desc")}
+          </p>
+          <div class="contact-cta-btns">
+            <a href="#contact-form-wrapper" class="btn btn-primary btn-lg" style="font-weight: 700;">
+              ${t("contact_cta_btn1")} →
+            </a>
+            <a href="#/faq" class="btn btn-outline btn-lg" style="font-weight: 600; color: #ffffff; border-color: rgba(255, 255, 255, 0.3);">
+              ${t("contact_cta_btn2")}
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+export function initContactEvents() {
+  const form = document.getElementById("contact-form");
+  if (!form) return;
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const name = document.getElementById("contact-name");
+    const email = document.getElementById("contact-email");
+    const role = document.getElementById("contact-role");
+    const subject = document.getElementById("contact-subject");
+    const message = document.getElementById("contact-message");
+    const successBox = document.getElementById("contact-success");
+    const submitBtn = form.querySelector("button[type='submit']");
+
+    let hasError = false;
+
+    // Reset error messages
+    document.querySelectorAll(".form-feedback.error").forEach((el) => {
+      el.style.display = "none";
+      el.textContent = "";
+    });
+
+    if (!name.value.trim()) {
+      showError("name-error", t("contact_err_name"));
+      hasError = true;
+    }
+
+    if (!email.value.trim() || !email.value.includes("@") || !email.value.includes(".")) {
+      showError("email-error", t("contact_err_email"));
+      hasError = true;
+    }
+
+    if (!subject.value.trim()) {
+      showError("subject-error", t("contact_err_subject"));
+      hasError = true;
+    }
+
+    if (!message.value.trim() || message.value.trim().length < 10) {
+      showError("message-error", t("contact_err_message"));
+      hasError = true;
+    }
+
+    if (hasError) return;
+
+    const originalBtnHtml = submitBtn ? submitBtn.innerHTML : "";
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = `<span>Sending inquiry...</span>`;
+    }
+
+    try {
+      const response = await fetch("/api/v1/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: name.value.trim(),
+          email: email.value.trim(),
+          role: role ? role.value : "student",
+          subject: subject.value.trim(),
+          message: message.value.trim(),
+        }),
+      });
+
+      if (!response.ok) {
+        const errData = await response.json().catch(() => ({}));
+        throw new Error(errData.detail || "Failed to submit inquiry. Please try again.");
+      }
+
+      if (successBox) {
+        successBox.textContent = t("contact_success", { name: name.value.trim(), email: email.value.trim() }) ||
+          `Thank you, ${name.value.trim()}! Your message has been received by our campus desk.`;
+        successBox.style.display = "block";
+      }
+
+      form.reset();
+    } catch (err) {
+      showError("message-error", err.message || "Network error. Please try again or email support directly.");
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnHtml;
+      }
+    }
+  });
+
+  function showError(id, msg) {
+    const el = document.getElementById(id);
+    if (el) {
+      el.textContent = msg;
+      el.style.display = "block";
+    }
+  }
+}
