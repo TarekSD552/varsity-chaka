@@ -29,7 +29,10 @@ export function buildApiUrl(endpoint) {
   }
   const base = getApiBaseUrl();
   const cleanEndpoint = endpoint.startsWith("/") ? endpoint : `/${endpoint}`;
-  return base ? `${base}${cleanEndpoint}` : cleanEndpoint;
+  const separator = cleanEndpoint.includes("?") ? "&" : "?";
+  const cacheBust = `_vc=${Date.now()}-${Math.random().toString(36).slice(2)}`;
+  const url = base ? `${base}${cleanEndpoint}` : cleanEndpoint;
+  return `${url}${separator}${cacheBust}`;
 }
 
 /**
