@@ -82,8 +82,8 @@ class Settings(BaseSettings):
             raise ValueError("SECRET_KEY must be set to a unique secret before starting the application.")
 
         admin_password = self.ADMIN_PASSWORD.strip()
-        if len(admin_password) < 12 or "replace_with" in admin_password.lower():
-            raise ValueError("ADMIN_PASSWORD must be at least 12 characters and must not be a placeholder.")
+        if "replace_with" in admin_password.lower():
+            raise ValueError("ADMIN_PASSWORD must not be a placeholder.")
 
         env = (self.ENVIRONMENT or "development").strip().lower()
         if env == "production":

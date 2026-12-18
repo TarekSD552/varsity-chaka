@@ -105,10 +105,25 @@ def init_db(db: Session = None) -> None:
         inspector = inspect(engine)
         if inspector.has_table("universities"):
             uni_cols = {col["name"] for col in inspector.get_columns("universities")}
-            if "initial_admin_password" not in uni_cols:
-                with engine.begin() as conn:
-                    conn.execute(text("ALTER TABLE universities ADD COLUMN initial_admin_password VARCHAR(100)"))
-                logger.info("Added missing column universities.initial_admin_password.")
+            uni_migrations = [
+                ("initial_admin_password", "VARCHAR(100)"),
+                ("is_archived", "BOOLEAN NOT NULL DEFAULT 0"),
+                ("archived_at", "DATETIME"),
+                ("archived_by_id", "INTEGER"),
+                ("archival_reason", "VARCHAR(255)"),
+            ]
+            for column in University.__table__.columns:
+                if column.name in uni_cols:
+                    continue
+                type_name = column.type.compile(dialect=engine.dialect)
+                col_def = "BOOLEAN NOT NULL DEFAULT 0" if "BOOLEAN" in type_name.upper() else type_name
+                if not any(name == column.name for name, _ in uni_migrations):
+                    uni_migrations.append((column.name, col_def))
+            with engine.begin() as conn:
+                for col_name, col_def in uni_migrations:
+                    if col_name not in uni_cols:
+                        conn.execute(text(f"ALTER TABLE universities ADD COLUMN {col_name} {col_def}"))
+                        logger.info("Added missing column universities.%s.", col_name)
 
         if inspector.has_table("users"):
             user_cols = {col["name"] for col in inspector.get_columns("users")}
@@ -121,7 +136,29 @@ def init_db(db: Session = None) -> None:
                 ("uni_admin_verified_by_id", "INTEGER"),
                 ("super_admin_verified_at", "DATETIME"),
                 ("super_admin_verified_by_id", "INTEGER"),
+                ("rider_verified_at", "DATETIME"),
+                ("rider_verified_by_id", "INTEGER"),
+                ("rider_applied_at", "DATETIME"),
+                ("reset_password_token", "VARCHAR(255)"),
+                ("reset_password_expires_at", "DATETIME"),
+                ("must_change_password", "BOOLEAN NOT NULL DEFAULT 0"),
+                ("emergency_contact_name", "VARCHAR(100)"),
+                ("emergency_contact_phone", "VARCHAR(20)"),
+                ("gender", "VARCHAR(20)"),
+                ("profile_photo", "VARCHAR(2048)"),
+                ("verification_token_hash", "VARCHAR(128)"),
+                ("verification_token_expires_at", "DATETIME"),
             ]
+            for column in User.__table__.columns:
+                if column.name in user_cols:
+                    continue
+                type_name = column.type.compile(dialect=engine.dialect)
+                if "BOOLEAN" in type_name.upper():
+                    col_def = "BOOLEAN NOT NULL DEFAULT 0"
+                else:
+                    col_def = type_name
+                if not any(name == column.name for name, _ in user_migrations):
+                    user_migrations.append((column.name, col_def))
             with engine.begin() as conn:
                 for col_name, col_def in user_migrations:
                     if col_name not in user_cols:
