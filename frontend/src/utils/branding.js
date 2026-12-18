@@ -9,6 +9,8 @@
  * - Dynamic live event broadcasting (varsity:branding-updated)
  */
 
+import { buildApiUrl } from "./api.js";
+
 export const DEFAULT_BRANDING = {
   platform_name: "Varsity Chaka",
   platform_logo_url: "/images/varsity-chaka-logo.svg",
@@ -141,7 +143,7 @@ export function updateDomBranding(branding) {
  */
 export async function fetchPlatformBranding() {
   try {
-    const res = await fetch("/api/v1/platform/branding");
+    const res = await fetch(buildApiUrl("/api/v1/platform/branding"));
     if (res.ok) {
       const data = await res.json();
       setCachedBranding(data);
