@@ -185,6 +185,33 @@ def init_db(db: Session = None) -> None:
                 )
                 if added_dual_approval:
                     logger.info("Backfilled dual-approval flags for existing verified accounts.")
+
+        if inspector.has_table("ride_requests"):
+            ride_request_cols = {col["name"] for col in inspector.get_columns("ride_requests")}
+            ride_request_migrations = []
+            for column in RideRequest.__table__.columns:
+                if column.name in ride_request_cols:
+                    continue
+                type_name = column.type.compile(dialect=engine.dialect)
+                if column.name == "payment_status":
+                    col_def = "VARCHAR(30) NOT NULL DEFAULT 'unpaid'"
+                elif column.name == "status":
+                    col_def = "VARCHAR(30) NOT NULL DEFAULT 'pending'"
+                elif "BOOLEAN" in type_name.upper():
+                    col_def = "BOOLEAN NOT NULL DEFAULT 0"
+                elif not column.nullable and "VARCHAR" in type_name.upper():
+                    col_def = f"{type_name} NOT NULL DEFAULT ''"
+                elif not column.nullable and "INTEGER" in type_name.upper():
+                    col_def = "INTEGER NOT NULL DEFAULT 0"
+                else:
+                    col_def = type_name
+                ride_request_migrations.append((column.name, col_def))
+
+            if ride_request_migrations:
+                with engine.begin() as conn:
+                    for col_name, col_def in ride_request_migrations:
+                        conn.execute(text(f"ALTER TABLE ride_requests ADD COLUMN {col_name} {col_def}"))
+                        logger.info("Added missing column ride_requests.%s.", col_name)
     except Exception as exc:
         logger.warning("Schema column verification notice: %s", exc)
 
